@@ -32,7 +32,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 /**
  * Pivot subsystem using TalonFX with Krakenx44 motor
  */
-@Logged(name = "HopperFloorSubsystem")
+@Logged(name = "")
 public class HopperFloorSubsystem extends SubsystemBase {
 
   // Constants
@@ -44,8 +44,8 @@ public class HopperFloorSubsystem extends SubsystemBase {
     Units.rotationsPerMinuteToRadiansPerSecond(7530),
     1
   ); // Kraken X44;
-  private final int canID = 20;
-  private final double gearRatio = 0.111;
+  private final int canID = 17;
+  private final double gearRatio = 15;
   private final double kP = 1;
   private final double kI = 0;
   private final double kD = 0;
@@ -55,7 +55,7 @@ public class HopperFloorSubsystem extends SubsystemBase {
   private final double kG = 0; // Unused for pivots
   private final double maxVelocity = 1; // rad/s
   private final double maxAcceleration = 1; // rad/s²
-  private final boolean brakeMode = true;
+  private final boolean brakeMode = false;
   private final boolean enableStatorLimit = true;
   private final double statorCurrentLimit = 40;
   private final boolean enableSupplyLimit = false;
@@ -200,15 +200,6 @@ public class HopperFloorSubsystem extends SubsystemBase {
   public double getPosition() {
     // Rotations
     return positionSignal.getValueAsDouble();
-  }
-
-  /**
-   * Get the current position in Radians.
-   * @return Position in Radians.
-   */
-  @Logged(name = "Position/Radians")
-  public double getPositionRadians() {
-    return getPosition() * 2 * Math.PI;
   }
 
   /**
