@@ -8,7 +8,8 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.subsystems.swervedrive.SwerveDriveSubsystem;
+// import frc.robot.subsystems.swervedrive.SwerveDriveSubsystem;
+import frc.robot.subsystems.HopperFloorSubsystem;
 import yams.mechanisms.swerve.utility.SwerveInputStream;
 
 /**
@@ -26,6 +27,7 @@ public class RobotContainer
   private final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
   private final SwerveDriveSubsystem swerve               = new SwerveDriveSubsystem();
+  private final HopperFloorSubsystem hopperFloor          = new HopperFloorSubsystem();
   private final SwerveInputStream    driveAngularVelocity = swerve.getAngularVelocityStream(driverXbox::getLeftY,
                                                                                             driverXbox::getLeftX,
                                                                                             ()->driverXbox.getRawAxis(2))
@@ -46,6 +48,7 @@ public class RobotContainer
   {
     swerve.setDefaultCommand(swerve.drive(driveAngularVelocity));
     driverXbox.button(1).whileTrue(swerve.sysIdModule("frontleft"));
+    driverXbox.b().onTrue(hopperFloor.runOnce(hopperFloor::toggleSpin));
   }
 
   /**
