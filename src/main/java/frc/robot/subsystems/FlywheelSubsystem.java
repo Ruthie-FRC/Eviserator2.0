@@ -13,6 +13,7 @@ import com.ctre.phoenix6.configs.OpenLoopRampsConfigs;
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -40,6 +41,7 @@ public class FlywheelSubsystem extends SubsystemBase {
   // Constants
   private final DCMotor dcMotor = DCMotor.getKrakenX60(1);
   private final int canID = 30;
+  private final int followerCanID = canID - 1;
   private final double gearRatio = 1;
   private final double kP = 1;
   private final double kI = 0;
@@ -66,6 +68,7 @@ public class FlywheelSubsystem extends SubsystemBase {
 
   // Motor controller
   private final TalonFX motor;
+  private final TalonFX followerMotor;
   private final PositionVoltage positionRequest;
   private final VelocityVoltage velocityRequest;
   private final StatusSignal<Angle> positionSignal;
@@ -83,6 +86,7 @@ public class FlywheelSubsystem extends SubsystemBase {
   public FlywheelSubsystem() {
     // Initialize motor controller
     motor = new TalonFX(canID);
+    followerMotor = new TalonFX(followerCanID);
 
     // Create control requests
     positionRequest = new PositionVoltage(0).withSlot(0);
@@ -124,6 +128,8 @@ public class FlywheelSubsystem extends SubsystemBase {
 
     // Apply configuration
     motor.getConfigurator().apply(config);
+    followerMotor.getConfigurator().apply(config);
+    followerMotor.setControl(new Follower(canID, true));
 
     // Reset encoder position
     motor.setPosition(0);
