@@ -16,6 +16,7 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.controller.ArmFeedforward;
@@ -174,11 +175,11 @@ public class FlywheelSubsystem extends SubsystemBase {
       )
     );
 
-    double motorPosition = Radians.of(armSim.getAngleRads() * gearRatio).in(
+    double motorPosition = Radians.of(pivotSim.getAngleRads() * gearRatio).in(
       Rotations
     );
     double motorVelocity = RadiansPerSecond.of(
-      armSim.getVelocityRadPerSec() * gearRatio
+      pivotSim.getVelocityRadPerSec() * gearRatio
     ).in(RotationsPerSecond);
 
     motor.getSimState().setRawRotorPosition(motorPosition);
@@ -298,8 +299,16 @@ public class FlywheelSubsystem extends SubsystemBase {
    * Get the pivot simulation for testing.
    * @return The pivot simulation model
    */
-  public SingleJointedpivotSim getSimulation() {
+  public SingleJointedArmSim getSimulation() {
     return pivotSim;
+  }
+
+  /**
+   * Gets the current mechanism position in raidians.
+   * @return The current mechanism position in radians
+   */
+  public double getPositionRadians() {
+    return Rotations.of(getPosition()).in(Radians);
   }
 
   /**
