@@ -33,6 +33,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 /**
  * Pivot subsystem using TalonFX with Krakenx60 motor
  */
+@SuppressWarnings("unused")
 @Logged(name = "F")
 public class FlywheelSubsystem extends SubsystemBase {
 
@@ -301,14 +302,6 @@ public class FlywheelSubsystem extends SubsystemBase {
    */
   public SingleJointedArmSim getSimulation() {
     return pivotSim;
-  }
-
-  /**
-   * Gets the current mechanism position in raidians.
-   * @return The current mechanism position in radians
-   */
-  public double getPositionRadians() {
-    return Rotations.of(getPosition()).in(Radians);
   }
 
   /**
