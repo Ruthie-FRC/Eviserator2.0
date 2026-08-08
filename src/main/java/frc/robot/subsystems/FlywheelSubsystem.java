@@ -129,7 +129,7 @@ public class FlywheelSubsystem extends SubsystemBase {
     // Apply configuration
     motor.getConfigurator().apply(config);
     followerMotor.getConfigurator().apply(config);
-    followerMotor.setControl(new Follower(canID, true));
+    followerMotor.setControl(new Follower(canID).withOpposeMasterDirection(true));
 
     // Reset encoder position
     motor.setPosition(0);
